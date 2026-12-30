@@ -127,15 +127,21 @@ function signaler(texte) {
 
 // --- 6. Les communes ----------------------------------------------------------
 async function afficherCommunes() {
+  // Le contour orange est une couche à part, posée au-dessus. Déplacer la commune
+  // elle-même (bringToFront) pendant le survol fait perdre des « mouseout ».
+  carte.createPane('contour').style.zIndex = 440;
+  const contour = L.geoJSON(null, {
+    pane: 'contour', interactive: false,
+    style: { color: '#e07a2e', weight: 4, fill: false }
+  }).addTo(carte);
   const communes = L.geoJSON(await lire('data/communes_borgou_indicateurs.geojson'), {
     style,
     onEachFeature: (entite, couche) => couche.on({
       mouseover: () => {
-        couche.setStyle({ color: '#e07a2e', weight: 4 });
-        couche.bringToFront();
+        contour.clearLayers().addData(entite);
         info.montrer(entite.properties);
       },
-      mouseout: () => { communes.resetStyle(couche); info.montrer(); },
+      mouseout: () => { contour.clearLayers(); info.montrer(); },
       click: () => {
         info.montrer(entite.properties);
         carte.fitBounds(couche.getBounds());
