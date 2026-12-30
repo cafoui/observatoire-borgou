@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Où les points d'eau du Borgou fonctionnaient-ils le moins ?</title>
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="lib/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Où les points d'eau du Borgou fonctionnaient-ils le moins ?</h1>
+    <p>Relevés de novembre 2014 à février 2015 : ils ne décrivent pas la situation actuelle.</p>
+    <div class="outils">
+      <label for="filtre">État</label>
+      <select id="filtre"><option value="">Tous les états</option></select>
+      <output id="compteur" for="filtre"></output>
+    </div>
+  </header>
+  <main id="carte"></main>
+  <!-- L'ordre compte : Leaflet, puis le greffon, puis notre code -->
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="lib/markercluster/leaflet.markercluster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; font-family: system-ui, sans-serif; color: #1c2b33; }
+header { padding: 10px 14px; border-bottom: 3px solid #1f6673; }
+h1 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
+header p { margin: 3px 0 8px; font-size: .875rem; color: #46565f; }
+.outils { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .9375rem; }
+select { font: inherit; min-height: 40px; padding: 4px 8px; max-width: 100%; }
+#compteur { font-weight: 600; }
+
+/* La carte prend toute la hauteur restante */
+#carte { flex: 1; min-height: 0; }
+
+.panneau, .legende, .message { background: #fff; padding: 8px 10px; border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.35); font-size: 13px; line-height: 1.5; }
+.panneau { max-width: 230px; }
+.legende { max-width: 235px; }
+.legende summary { font-weight: 600; cursor: pointer; }
+.legende .ligne { display: flex; align-items: center; gap: 6px; }
+.legende i { flex: none; width: 16px; height: 12px; border: 1px solid #7a8890; }
+.legende i.rond { width: 11px; height: 11px; border-radius: 50%; border-color: #fff; }
+.legende h2 { font-size: 12px; margin: 6px 0 2px; }
+.legende p { margin: 6px 0 0; font-size: 11px; color: #46565f; }
+.message { color: #9b1c1c; border-left: 4px solid #c0392b; max-width: 260px; }
+
+/* Groupes en gris foncé : leurs couleurs d'origine (vert, jaune, orange)
+   se liraient comme un état ou un taux */
+.grappe { display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: rgba(38,50,56,.88); color: #fff; border: 2px solid #fff; font: 600 12px sans-serif;
+  box-sizing: border-box; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.05rem; }
+  .panneau { max-width: 165px; }
+  .legende { max-width: 205px; font-size: 12px; }
+}
